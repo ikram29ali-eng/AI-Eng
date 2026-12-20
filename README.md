@@ -1,37 +1,28 @@
 # Ikram Ali — Engineering Portfolio
 
-I work on payment reliability and developer tooling. I start with a reported issue, reproduce it, and share the tests and results so another developer can check the work.
+I build tools for reliable APIs, payment integrations, and incident handoffs, using Python and JavaScript/TypeScript. My work starts with a concrete failure or workflow problem, then makes the behavior reproducible and the verification available for review.
 
-The projects below use Python, Rust source builds, JavaScript and TypeScript, Node.js, SQLite, Jest, XRPL Testnet, standalone `rippled`, and GitHub Actions. [Run the payment recovery demo](#run-the-offline-demo).
+This portfolio covers personal projects and open-source contributions. Each example distinguishes proposed work, accepted changes, and the scope of its tests. AI assistance is disclosed below and in the linked contribution records.
 
-## NeMo Relay objective continuity · Reliability evaluation
+## Selected work
 
-**Engineering focus:** agent reliability, reproducible experiments, source verification, and AI-assisted development.
+| Work | Engineering problem | Evidence and status |
+| --- | --- | --- |
+| [GitHub Actions warning cleanup](#merged-contribution-github-actions-warning-cleanup) | Stale unsigned-commit warnings after commits are signed | **Merged upstream**; 10 documented local tests |
+| [XRPL payment recovery](#xrpl-payment-recovery--pr-4107) | Recover missed payments after disconnects without duplicate observations | Runnable offline demo, 22 documented unit/storage tests, isolated server checks; **PR open, unmerged** |
+| [Structured Incident Handoff Assistant](#structured-incident-handoff-assistant) | Make known, unknown, and excluded incident information explicit | Local Python GUI and CLI, screenshot, examples, and test instructions; **personal project** |
 
-I directed an evaluation of a specific reliability question: can an application preserve an objective's blocker across repeated execution cycles and reopen evaluation when relevant evidence changes? I set the scope, required checks for overlapping work, specified the exact Relay baseline, and required native verification before publishing the result.
+**Start here:** [View the merged contribution](https://github.com/XRPLF/actions/pull/216), [run the payment recovery demo](#run-the-offline-demo), or [try the incident handoff tool](https://github.com/ikram29ali-eng/incident-note-quality-checker#try-the-structured-assistant).
 
-The resulting experiment uses a trusted objective ID, acceptance contract, and dependency fingerprint. Relay's existing execution intercepts preserve the prior result while that identity stays unchanged and evaluate again when relevant evidence or an explicit objective revision changes.
+## Merged contribution: GitHub Actions warning cleanup
 
-### Verified native results
+**[XRPLF/actions PR #216](https://github.com/XRPLF/actions/pull/216) · Merged December 14, 2026**
 
-The experiment ran against Relay source commit `39765d2ec5ffb83575cd6519df1be8c0d449a25e`, built in an isolated local environment. Each comparison used eight fresh execution processes, with explicit JSON state passed between cycles and network access disabled.
+An unsigned-commit warning could remain visible after a contributor signed the commits. I contributed cleanup that resolves the warning only after verifying the current PR commits. The change handles paginated commit lists and stops cleanup if the PR revision changes during verification.
 
-| Approach | Evaluator calls | Returned results |
-| --- | ---: | --- |
-| Normal Relay execution | 8 | Matched the policy path in every cycle |
-| Objective continuity policy | 5 | Preserved unchanged blockers/results and reevaluated changed identities |
+**Verification:** The final documented local suite passed 10 tests, covering historical warning text, repeat execution, comment ownership, unsigned commits, incomplete verification, API failure, and changed revisions. The tests execute the cleanup shell with a simulated GitHub CLI. Local checks do not establish live GitHub scheduling behavior; upstream merge is confirmed separately.
 
-Two native runs passed with identical results. Relay emitted tool start/end events for every call. Verification checked 2,231 source files, all 60 installed Python wrappers, and the loaded native extension's match to the built wheel.
-
-### What the evidence supports
-
-The result demonstrates that this application policy works through Relay's existing APIs across separate processes, without a runtime patch. The overlap review also matters: existing caching supplied with the same trusted identity could achieve equivalent suppression. I present this as a reproducible reliability evaluation, with no novelty claim.
-
-**Limits:** Evidence flags and parent-supplied state are synthetic and trusted. This does not establish production persistence, concurrency safety, real evidence quality, or measured model-cost or latency savings. The response-cache plugin and full Relay regression suite were not run. The reproduction script was syntax checked; the recorded build used equivalent commands.
-
-**AI assistance:** I set the scope and verification requirements; Codex assisted with research, implementation, the source build, and verification. This is personal research, with no NVIDIA endorsement or upstream submission.
-
-[Experiment, results, provenance, and reproduction instructions](experiments/relay-objective-continuity/README.md)
+[Reported issue #210](https://github.com/XRPLF/actions/issues/210) · [Merged change and validation details](https://github.com/XRPLF/actions/pull/216)
 
 ## XRPL payment recovery · PR #4107
 
@@ -71,6 +62,16 @@ The demo also checks that an interrupted replay leaves the checkpoint at the las
 
 **Status — Open for review, unmerged.** [Issue #4076](https://github.com/XRPLF/xrpl-dev-portal/issues/4076) · [PR #4107 and test results](https://github.com/XRPLF/xrpl-dev-portal/pull/4107)
 
+## Structured Incident Handoff Assistant
+
+A local Python tool for recording incident context so the next person can see what is known, what remains unknown, and what needs to happen next. The Tkinter form and CLI export Markdown or JSON without requiring an AI service or third-party Python packages.
+
+The structured workflow validates required values, reasons for unknown or not-applicable fields, timestamp formats, and update ordering. It records the writer's information; it does not verify incident facts. The repository includes a screenshot, fictional examples, and automated-check instructions.
+
+**Status — Personal project, early version.** User usefulness and production adoption have not been established. The README documents the earlier prose checker's evaluation failures separately from the structured workflow.
+
+[Source, screenshot, and quick start](https://github.com/ikram29ali-eng/incident-note-quality-checker) · [Fictional input example](https://github.com/ikram29ali-eng/incident-note-quality-checker/blob/main/examples/fictional-handoff.json)
+
 ## Clio payment investigation · Issue #3292
 
 mvadari reported a difference in the transaction details returned by Clio and `rippled`. I reproduced it on XRPL Testnet by checking the same successful, validated payment on Clio 2.8.0 and `rippled` 3.5.0-rc6.
@@ -90,8 +91,35 @@ I compared the proposed validation results against a standalone XRPL server acro
 
 **Status — Open for review, unmerged.** [Issue #3579](https://github.com/XRPLF/xrpl.js/issues/3579) · [PR #3632 and test results](https://github.com/XRPLF/xrpl.js/pull/3632)
 
-## GitHub Actions commit-signature warnings · Draft PR #216
+## NeMo Relay objective continuity · Reliability evaluation
 
-An unsigned-commit warning could stay on a pull request after its commits had been signed. I added a cleanup step that resolves the warning after the signature check passes and the current commits are verified. Seven local tests with simulated GitHub responses passed, including cases that keep the warning in place when a commit is unsigned or verification is incomplete.
+**Engineering focus:** agent reliability, reproducible experiments, source verification, and AI-assisted development.
 
-**Status — Open draft.** Three GitHub-hosted workflow runs are awaiting maintainer approval. [Issue #210](https://github.com/XRPLF/actions/issues/210) · [Draft PR #216 and test results](https://github.com/XRPLF/actions/pull/216)
+I directed an evaluation of a specific reliability question: can an application preserve an objective's blocker across repeated execution cycles and reopen evaluation when relevant evidence changes? I set the scope, required checks for overlapping work, specified the exact Relay baseline, and required native verification before publishing the result.
+
+The resulting experiment uses a trusted objective ID, acceptance contract, and dependency fingerprint. Relay's existing execution intercepts preserve the prior result while that identity stays unchanged and evaluate again when relevant evidence or an explicit objective revision changes.
+
+### Verified native results
+
+The experiment ran against Relay source commit `39765d2ec5ffb83575cd6519df1be8c0d449a25e`, built in an isolated local environment. Each comparison used eight fresh execution processes, with explicit JSON state passed between cycles and network access disabled.
+
+| Approach | Evaluator calls | Returned results |
+| --- | ---: | --- |
+| Normal Relay execution | 8 | Matched the policy path in every cycle |
+| Objective continuity policy | 5 | Preserved unchanged blockers/results and reevaluated changed identities |
+
+Two native runs passed with identical results. Relay emitted tool start/end events for every call. Verification checked 2,231 source files, all 60 installed Python wrappers, and the loaded native extension's match to the built wheel.
+
+### What the evidence supports
+
+The result demonstrates that this application policy works through Relay's existing APIs across separate processes, without a runtime patch. The overlap review also matters: existing caching supplied with the same trusted identity could achieve equivalent suppression. I present this as a reproducible reliability evaluation, with no novelty claim.
+
+**Limits:** Evidence flags and parent-supplied state are synthetic and trusted. This does not establish production persistence, concurrency safety, real evidence quality, or measured model-cost or latency savings. The response-cache plugin and full Relay regression suite were not run. The reproduction script was syntax checked; the recorded build used equivalent commands.
+
+**AI assistance:** I set the scope and verification requirements; Codex assisted with research, implementation, the source build, and verification. This is personal research, with no NVIDIA endorsement or upstream submission.
+
+[Experiment, results, provenance, and reproduction instructions](experiments/relay-objective-continuity/README.md)
+
+## How I work
+
+I use AI assistance for research, implementation, and verification. My role includes setting scope and acceptance criteria, reviewing evidence, and deciding what a result supports. The linked records give project-specific attribution and limitations. These examples are personal work and open-source contributions, not claims of paid employment or production ownership.
