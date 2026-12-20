@@ -14,6 +14,25 @@ This portfolio covers personal projects and open-source contributions. Each exam
 
 **Start here:** [View the merged contribution](https://github.com/XRPLF/actions/pull/216), [run the payment recovery demo](#run-the-offline-demo), or [try the incident handoff tool](https://github.com/ikram29ali-eng/incident-note-quality-checker#try-the-structured-assistant).
 
+## Software, tools, and how I have used them
+
+The examples below describe use in my personal projects and open-source contributions. Project records distinguish my direction and review from AI-assisted implementation and verification; this list does not imply equal depth with every tool.
+
+| Software or technology | What I have used it for | Example or evidence |
+| --- | --- | --- |
+| **Python** | Local incident-handoff tools, command-line workflows, automated checks, and the Relay reliability experiment. | [Incident handoff source and quick start](https://github.com/ikram29ali-eng/incident-note-quality-checker) · [Relay experiment](experiments/relay-objective-continuity/README.md) |
+| **JavaScript and TypeScript** | Payment recovery examples, SDK transaction validation, and regression tests for API behavior. | [XRPL payment recovery](https://github.com/XRPLF/xrpl-dev-portal/pull/4107) · [AMM validation](https://github.com/XRPLF/xrpl.js/pull/3632) |
+| **Node.js and SQLite** | Running the payment monitor and offline demo; storing unique payment observations and durable replay checkpoints. | [Recovery implementation and verification](https://github.com/XRPLF/xrpl-dev-portal/pull/4107) |
+| **Tkinter** | A local desktop form for recording known, unknown, and not-applicable incident information and exporting handoffs. | [Structured Incident Handoff Assistant](https://github.com/ikram29ali-eng/incident-note-quality-checker#try-the-structured-assistant) |
+| **Jest and Python `unittest`** | Regression tests for SDK behavior and local Python tools; mocked API responses and documented failure cases. | [XRPL validation tests](https://github.com/XRPLF/xrpl.js/pull/3632) · [Handoff test commands](https://github.com/ikram29ali-eng/incident-note-quality-checker#try-the-structured-assistant) |
+| **Git, GitHub, and GitHub CLI** | Versioned contributions, upstream pull requests, review follow-up, and testing GitHub workflow behavior with a simulated CLI. The handoff project also offers optional issue publication through GitHub's HTTP API. | [Merged Actions contribution](https://github.com/XRPLF/actions/pull/216) · [Handoff GitHub integration](https://github.com/ikram29ali-eng/incident-note-quality-checker#optional-github-issue-creation) |
+| **GitHub Actions and Bash** | A merged fix for stale commit-signature warnings, with shell-level regression tests and a separate test workflow. | [Merged PR #216](https://github.com/XRPLF/actions/pull/216) |
+| **HTTP APIs and WebSockets** | Recovering missed payment notifications through paginated history, comparing server responses, and optional GitHub issue creation. | [Payment recovery](https://github.com/XRPLF/xrpl-dev-portal/pull/4107) · [Clio investigation](#clio-payment-investigation--issue-3292) |
+| **XRPL Testnet, standalone `rippled`, and Docker** | Testnet API reproduction and isolated local ledger checks for payment recovery and AMM validation. Docker supplied an internal-only network for documented AMM server comparisons. | [Clio reproduction](https://github.com/XRPLF/clio/issues/3292#issuecomment-7392138212) · [AMM server comparison](https://github.com/XRPLF/xrpl.js/pull/3632) |
+| **x402 on Base and Solana; Render hosting** | Work on Ali’A's hosted Treasury source-comparison API, including public integration examples, quote terms, and payment/delivery recovery documentation. The application source is private; public documentation alone does not establish customer adoption or implementation quality. | [Ali’A product and endpoints](https://github.com/ikram29ali-eng/alia-commerce-docs) · [Request and recovery flow](https://github.com/ikram29ali-eng/alia-commerce-docs/blob/main/HOW-IT-WORKS.md) |
+| **Rust toolchain, Cargo, and maturin** | An AI-assisted source build and verification of the Rust-based Relay runtime and its Python native extension for a controlled experiment. This demonstrates build and evaluation experience; it is not presented as Rust application development. | [Pinned build, provenance, and limitations](experiments/relay-objective-continuity/README.md#reproduce) |
+| **OpenAI Codex** | AI-assisted research, implementation, test preparation, source builds, and verification. I set scope and acceptance requirements and review what the evidence supports. | [Working approach](#how-i-work) · [Relay attribution and scope](experiments/relay-objective-continuity/README.md) |
+
 ## Merged contribution: GitHub Actions warning cleanup
 
 **[XRPLF/actions PR #216](https://github.com/XRPLF/actions/pull/216) · Merged December 14, 2026**
