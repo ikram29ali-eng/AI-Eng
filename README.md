@@ -142,3 +142,7 @@ The result demonstrates that this application policy works through Relay's exist
 ## How I work
 
 I use AI assistance for research, implementation, and verification. My role includes setting scope and acceptance criteria, reviewing evidence, and deciding what a result supports. The linked records give project-specific attribution and limitations. These examples are personal work and open-source contributions, not claims of paid employment or production ownership.
+
+## License
+
+See the [GNU General Public License v3.0](LICENSE) for this repository's license terms. Linked upstream projects and third-party materials retain their own licenses. This repository does not grant rights to Ali’A’s proprietary application source.
